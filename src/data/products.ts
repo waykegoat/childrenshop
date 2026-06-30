@@ -26,7 +26,7 @@ export const categories: Category[] = [
 
 const standardSizes = ['2-3', '3-4', '4-5', '5-6', '6-7', '7-8', '8-9', '9-10']
 
-export const products: Product[] = [
+export const seedProducts: Product[] = [
   {
     id: 'p1',
     name: 'Футболка Hamra Trees Navy',
@@ -92,14 +92,3 @@ export const products: Product[] = [
     sizes: ['One Size']
   }
 ]
-
-export function getProductsByCategory(slug: string): Product[] {
-  if (!slug || slug === 'all') return products
-  return products.filter((p) => p.category === slug)
-}
-
-export function searchProducts(query: string): Product[] {
-  const q = query.trim().toLowerCase()
-  if (!q) return products
-  return products.filter((p) => p.name.toLowerCase().includes(q))
-}

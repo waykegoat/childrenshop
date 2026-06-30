@@ -28,16 +28,22 @@
       <p class="auth-link">
         Нет аккаунта? <router-link to="/register">Зарегистрироваться</router-link>
       </p>
+      <div class="admin-hint">
+        <p>Демо-доступ администратора:</p>
+        <code>{{ authStore.adminEmail }} / {{ authStore.adminPassword }}</code>
+        <button type="button" class="admin-hint__fill" @click="fillAdmin">Заполнить</button>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 
 const router = useRouter()
+const route = useRoute()
 const authStore = useAuthStore()
 
 const email = ref('')
@@ -45,10 +51,22 @@ const password = ref('')
 
 function handleLogin() {
   if (authStore.login(email.value, password.value)) {
-    router.push('/')
+    const redirect = route.query.redirect as string | undefined
+    if (redirect) {
+      router.push(redirect)
+    } else if (authStore.isAdmin) {
+      router.push('/admin')
+    } else {
+      router.push('/')
+    }
   } else {
     alert('Неверный email или пароль')
   }
+}
+
+function fillAdmin() {
+  email.value = authStore.adminEmail
+  password.value = authStore.adminPassword
 }
 </script>
 
@@ -123,5 +141,36 @@ input {
 .auth-link a {
   color: var(--color-orange);
   text-decoration: underline;
+}
+
+.admin-hint {
+  margin-top: 24px;
+  padding: 14px;
+  background: var(--color-fon);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-green);
+}
+
+.admin-hint p {
+  margin: 0 0 6px;
+}
+
+.admin-hint code {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--color-orange);
+}
+
+.admin-hint__fill {
+  background: var(--color-green);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 16px;
+  cursor: pointer;
+  font-size: 12px;
 }
 </style>

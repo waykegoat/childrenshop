@@ -1,7 +1,10 @@
+export type UserRole = 'user' | 'admin'
+
 export interface User {
   id: string
   email: string
   name: string
+  role: UserRole
 }
 
 export interface Product {
@@ -11,6 +14,7 @@ export interface Product {
   image: string
   category: string
   sizes: string[]
+  description?: string
 }
 
 export interface CartItem extends Product {

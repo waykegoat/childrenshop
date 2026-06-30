@@ -62,13 +62,15 @@
 import { computed, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppHeader from '@/components/AppHeader.vue'
-import { categories, getProductsByCategory } from '@/data/products'
+import { categories } from '@/data/products'
 import { useCartStore } from '@/stores/cart'
+import { useProductsStore } from '@/stores/products'
 import type { Product } from '@/types'
 
 const route = useRoute()
 const router = useRouter()
 const cartStore = useCartStore()
+const productsStore = useProductsStore()
 
 const activeCategory = ref<string>((route.query.category as string) || 'all')
 const search = ref<string>((route.query.q as string) || '')
@@ -88,7 +90,7 @@ function setCategory(slug: string) {
 }
 
 const visibleProducts = computed(() => {
-  let list = getProductsByCategory(activeCategory.value)
+  let list = productsStore.getByCategory(activeCategory.value)
   const q = search.value.trim().toLowerCase()
   if (q) list = list.filter((p) => p.name.toLowerCase().includes(q))
   return list

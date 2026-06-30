@@ -56,6 +56,12 @@ const routes: RouteRecordRaw[] = [
     path: '/cart',
     name: 'Cart',
     component: () => import('@/views/CartView.vue')
+  },
+  {
+    path: '/admin',
+    name: 'Admin',
+    component: () => import('@/views/AdminView.vue'),
+    meta: { requiresAdmin: true }
   }
 ]
 
@@ -70,7 +76,9 @@ const router = createRouter({
 router.beforeEach((to, _from, next) => {
   const authStore = useAuthStore()
 
-  if (to.meta.requiresAuth && !authStore.isAuthenticated) {
+  if (to.meta.requiresAdmin && !authStore.isAdmin) {
+    next({ name: 'Login', query: { redirect: to.fullPath } })
+  } else if (to.meta.requiresAuth && !authStore.isAuthenticated) {
     next('/login')
   } else {
     next()

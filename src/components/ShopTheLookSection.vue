@@ -39,7 +39,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useCartStore } from '@/stores/cart'
-import { img, products } from '@/data/products'
+import { img } from '@/data/products'
+import { useProductsStore } from '@/stores/products'
+
+const productsStore = useProductsStore()
 
 interface Product {
   id: string
@@ -121,7 +124,7 @@ function handleProductClick(product: Product) {
     alert('Уведомление о поступлении отправлено!')
     return
   }
-  const catalogItem = products.find((p) => p.id === product.id)
+  const catalogItem = productsStore.getById(product.id)
   if (catalogItem) {
     cartStore.addItem({
       ...catalogItem,

@@ -42,6 +42,9 @@
             </svg>
             <input v-model="searchQuery" type="search" class="search-input" placeholder="Поиск" />
           </form>
+          <router-link v-if="authStore.isAdmin" to="/admin" class="cart-widget cart-widget--admin">
+            Админ
+          </router-link>
           <router-link v-if="authStore.isAuthenticated" to="/" class="cart-widget" @click.prevent="authStore.logout()">
             Выйти
           </router-link>
